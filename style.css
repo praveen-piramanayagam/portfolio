@@ -1106,3 +1106,9 @@ footer span a:hover {
     transition: none;
   }
 }
+
+
+/* Keep the management carousel full-width as more projects are added */
+.management-project-grid {
+  max-width: 100%;
+}
