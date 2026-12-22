@@ -42,3 +42,7 @@ This repository contains the source files for my personal portfolio. The HTML re
 ## Contact
 
 Email: praveennayagam18@gmail.com
+
+## Resume
+
+[Download my current resume](./praveen_cv.pdf)
