@@ -28,6 +28,7 @@ The study examines historical outpatient data, patient categorisation, workload 
 
 - **Read the case study on the live portfolio:** https://praveendigitalportfolio.netlify.app/aravind-glaucoma-case-study.html
 - **View the HTML source in this repository:** [aravind-glaucoma-case-study.html](./aravind-glaucoma-case-study.html)
+- **Read the report directly on GitHub:** [aravind-glaucoma-case-study.md](./aravind-glaucoma-case-study.md)
 
 ## Technology and tools
 
