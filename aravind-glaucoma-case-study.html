@@ -2,280 +2,292 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Aravind Eye Hospital | Healthcare Analytics Case Study</title>
-<meta name="description" content="Healthcare analytics case study on the feasibility of a fast-track glaucoma follow-up sub-clinic at Aravind Eye Hospital, Madurai.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Healthcare analytics case study on glaucoma OPD workload, patient flow, demand forecasting and a proposed fast-track follow-up pathway at Aravind Eye Hospital, Madurai.">
+<title>Aravind Eye Hospital | Healthcare Analytics Case Study — Praveen P</title>
 <style>
-:root{--navy:#102a43;--blue:#1769aa;--ink:#243b53;--muted:#627d98;--line:#d9e2ec;--bg:#f4f7fb}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 Inter,system-ui,-apple-system,Segoe UI,sans-serif}
-header{background:linear-gradient(120deg,#102a43,#1769aa);color:white;padding:48px 20px}
-.hero,.container{max-width:1080px;margin:auto}.eyebrow{text-transform:uppercase;letter-spacing:.12em;font-size:12px;font-weight:700;opacity:.85}
-h1{font-size:clamp(30px,5vw,48px);line-height:1.12;margin:12px 0}
-header p{max-width:760px;margin:12px 0 0;color:#e6f1fa}
-main{max-width:1080px;margin:28px auto;padding:0 18px}
-.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:22px}
-.actions a{color:white;text-decoration:none;border:1px solid #ffffff80;border-radius:8px;padding:9px 14px;font-weight:600}
-.metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px;margin:20px 0}
-.metric,.panel{background:white;border:1px solid var(--line);border-radius:14px;padding:20px;box-shadow:0 5px 18px #102a4308}
-.metric strong{display:block;color:var(--blue);font-size:30px;line-height:1.2}.metric span{color:var(--muted);font-size:13px}
-.panel{margin:18px 0}.panel h2{margin:0 0 12px;color:var(--navy);font-size:22px}
-.note{background:#eef6fc;border-left:4px solid var(--blue);padding:14px 16px;border-radius:8px}
-.report{white-space:pre-wrap;overflow-wrap:anywhere;font:15px/1.8 inherit;color:#334e68;margin:0}
-footer{text-align:center;color:var(--muted);padding:28px}
-@media(max-width:600px){header{padding:34px 18px}.panel{padding:16px}.metric strong{font-size:26px}}
+:root{--bg:#f7f9fc;--paper:#fff;--ink:#1d2939;--muted:#667085;--blue:#175cd3;--blue-light:#dbeafe;--teal:#079455;--teal-light:#d1fadf;--border:#e4e7ec;--shadow:0 10px 30px rgba(16,24,40,.06)}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:24px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 Inter,system-ui,-apple-system,"Segoe UI",sans-serif}
+a{color:var(--blue)}
+.container{width:min(1120px,calc(100% - 36px));margin:auto}
+.hero{background:linear-gradient(125deg,#102a43,#175cd3);color:#fff;padding:54px 0 44px}
+.eyebrow{font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:#bfdbfe}
+h1{max-width:900px;font-size:clamp(30px,5vw,48px);line-height:1.12;margin:12px 0}
+.subhead{color:#e0edff;font-size:17px;max-width:850px}
+.meta{font-size:13px;color:#cbd5e1;margin-top:16px}
+.hero-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+.hero-actions a{display:inline-block;padding:9px 14px;border:1px solid #ffffff70;border-radius:8px;color:#fff;text-decoration:none;font-size:13px;font-weight:700}
+.navbar{position:sticky;top:0;z-index:10;background:#ffffffed;backdrop-filter:blur(10px);border-bottom:1px solid var(--border)}
+.nav-inner{display:flex;gap:8px;overflow-x:auto;padding:11px 0;white-space:nowrap;scrollbar-width:none}
+.nav-inner::-webkit-scrollbar{display:none}
+.nav-inner a{font-size:12px;font-weight:700;color:#344054;text-decoration:none;background:#f2f4f7;padding:7px 11px;border-radius:999px}
+.nav-inner a:hover{background:var(--blue-light);color:#1849a9}
+main{padding:28px 0 60px}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-bottom:24px}
+.stat,.panel{background:var(--paper);border:1px solid var(--border);border-radius:16px;box-shadow:var(--shadow)}
+.stat{padding:18px}
+.stat strong{display:block;color:var(--blue);font-size:clamp(24px,3vw,34px);line-height:1.2}
+.stat span{display:block;color:var(--muted);font-size:12px;margin-top:7px}
+.panel{padding:24px;margin:20px 0}
+h2{font-size:25px;line-height:1.25;margin:0 0 14px;color:#101828}
+h3{font-size:18px;margin:24px 0 9px;color:#1d2939}
+h4{font-size:14px;margin:0 0 14px;color:#344054}
+p{margin:9px 0}
+ul{padding-left:21px;margin:8px 0}
+li{margin:5px 0}
+.muted,.note{color:var(--muted);font-size:13px}
+.note{background:#eff6ff;border-left:4px solid var(--blue);padding:12px 14px;border-radius:8px;margin-top:14px}
+.chart-card{border:1px solid var(--border);border-radius:12px;padding:18px;margin:15px 0;background:#fff}
+.chart-title{font-weight:750;color:#344054;font-size:14px;margin-bottom:12px}
+.bar-row{display:grid;grid-template-columns:48px minmax(0,1fr);gap:10px;align-items:center;margin:9px 0;font-size:12px;color:#475467}
+.bar-track{height:25px;border-radius:6px;background:#eef2f6;overflow:hidden;display:flex}
+.bar-fill{height:100%;background:var(--blue);color:#fff;padding:2px 7px;font-size:11px;font-weight:700;white-space:nowrap;min-width:fit-content}
+.bar-fill.teal{background:var(--teal)}
+.stacked{display:flex;height:24px;width:100%;overflow:hidden;border-radius:6px;background:#eef2f6}
+.stacked .new{background:#60a5fa}
+.stacked .review{background:#175cd3}
+.legend{display:flex;gap:16px;flex-wrap:wrap;color:var(--muted);font-size:12px;margin-top:10px}
+.legend span:before{content:"";display:inline-block;width:10px;height:10px;border-radius:2px;background:var(--blue);margin-right:6px}
+.legend .legend-new:before{background:#60a5fa}
+.legend .legend-review:before{background:#175cd3}
+.legend .legend-teal:before{background:var(--teal)}
+.grid-2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.kpi-box{background:#f8fafc;border:1px solid var(--border);border-radius:12px;padding:18px;text-align:center}
+.kpi-box b{display:block;font-size:28px;color:var(--blue)}
+.kpi-box span{display:block;color:var(--muted);font-size:12px}
+.donut-wrap{display:flex;align-items:center;gap:20px;flex-wrap:wrap}
+.donut{width:150px;height:150px;border-radius:50%;background:conic-gradient(var(--blue) 0 38.6%,#e4e7ec 38.6% 100%);display:grid;place-items:center;flex:0 0 auto}
+.donut:after{content:"38.6%";width:94px;height:94px;border-radius:50%;background:#fff;display:grid;place-items:center;font-size:23px;font-weight:800;color:var(--blue)}
+table{border-collapse:collapse;width:100%;font-size:13px;min-width:480px}
+th,td{text-align:left;padding:10px 11px;border-bottom:1px solid var(--border);vertical-align:top}
+th{background:#f2f4f7;color:#344054;font-weight:750}
+.table-wrap{overflow-x:auto;border:1px solid var(--border);border-radius:10px;margin:12px 0}
+svg{display:block;width:100%;height:auto}
+.scenario{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.scenario div{border:1px solid var(--border);border-radius:12px;padding:18px;text-align:center;background:#f8fafc}
+.scenario b{display:block;font-size:32px;color:var(--blue);line-height:1.2;margin:8px 0}
+.scenario .after b{color:var(--teal)}
+.flow{display:flex;align-items:center;flex-wrap:wrap;gap:7px}
+.flow span{padding:8px 10px;background:#eff6ff;color:#1849a9;border-radius:8px;font-size:12px;font-weight:650}
+.flow i{color:#98a2b3;font-style:normal}
+footer{padding:28px 0 40px;border-top:1px solid var(--border);color:var(--muted);font-size:13px}
+@media(max-width:800px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.grid-2{grid-template-columns:1fr}.panel{padding:18px}}
+@media(max-width:520px){.container{width:min(100% - 24px,1120px)}.hero{padding:38px 0 30px}.stats{gap:9px}.stat{padding:13px}.stat strong{font-size:25px}.stat span{font-size:11px}.panel{padding:15px;border-radius:12px}h2{font-size:21px}.scenario{grid-template-columns:1fr 1fr}.scenario div{padding:12px 8px}.scenario b{font-size:27px}.bar-row{grid-template-columns:38px minmax(0,1fr);font-size:11px}.chart-card{padding:13px}}
 </style>
 </head>
 <body>
-<header><div class="hero">
-<div class="eyebrow">Healthcare Analytics · Project Case Study</div>
-<h1>Fast-Track Sub-Clinic for Stable Glaucoma Patients</h1>
-<p>A management-oriented operational analytics study at Aravind Eye Hospital, Madurai, exploring the feasibility of a dedicated follow-up pathway for selected stable glaucoma patients.</p>
-<div class="actions"><a href="index.html#projects">← Back to Portfolio</a><a href="#full-report">Read Full Report ↓</a></div>
-</div></header>
-<main>
-<section class="metrics" aria-label="Project highlights">
-<div class="metric"><strong>501,016</strong><span>Glaucoma OPD records analysed, 2021–2025</span></div>
-<div class="metric"><strong>474/day</strong><span>Reported 2025 average patient volume</span></div>
-<div class="metric"><strong>183/day</strong><span>Suspect/OHT planning pool estimate</span></div>
-<div class="metric"><strong>68 → 42</strong><span>Patients per doctor/day in a proposed scenario</span></div>
-</section>
-<section class="panel">
-<h2>Project overview</h2>
-<p>This study examines outpatient flow, patient categorisation, workload distribution and the operational feasibility of creating a fast-track follow-up pathway for selected stable glaucoma patients. The work uses historical operational data and proposes a management model for further clinical review and pilot testing.</p>
-<div class="note"><strong>Important interpretation:</strong> The 183 patients/day figure is a planning estimate, not a confirmed clinically eligible cohort. Patient eligibility must be validated by the treating ophthalmology team. The workload comparison is a scenario, not a measured improvement from a completed pilot.</div>
-</section>
-<section class="panel" id="full-report">
-<h2>Full case study report</h2>
-<pre class="report">Fast-Track Sub-Clinic for Stable Glaucoma Patients | Praveen P
-Healthcare Analytics · Project Case Study
-A Study on the Feasibility of a Fast-Track Sub-Clinic for Stable Glaucoma Patients
-Aravind Eye Hospital, Madurai · May–June 2026 · by Praveen P
-IntroductionCompanyLiteratureMethodologyDashboardsProposed ModelConclusion
-501,016OPD records, 2021–2025
-474patients/day (2025)
-183Suspect/OHT planning pool/day
-68 → 42patients per doctor/day (scenario)
-1. Introduction
-High-volume outpatient departments struggle with variable arrivals, recurring follow-ups and limited specialist time. Glaucoma needs lifelong monitoring, so its OPD carries both new and review patients all year, creating continuous demand for consultations and resources.
-This project analyses about five years of glaucoma outpatient data at Aravind Eye Hospital, Madurai, to understand demand, follow-up patterns, workload and specialist capacity. It then tests whether a fast-track sub-clinic for clinically suitable, stable Suspect/OHT patients is operationally feasible.
-Research gap
-Existing work covers patient flow, waiting time, queues, capacity and forecasting separately. Few studies combine them in one Business Analytics framework for a high-volume glaucoma OPD. This study joins descriptive, statistical, predictive and prescriptive analytics.
-Objectives
-Analyse five years of data for volume, diagnosis and follow-up patterns
-Test relationships and differences in demand statistically
-Forecast demand and its capacity implications
-Evaluate specialist workload and resource use
-Estimate the pool of suitable stable Suspect/OHT patients with clinician-guided criteria
-Run a scenario analysis of a dedicated fast-track pathway
-Recommend improvements to patient flow and capacity planning
-Scope
-The study covers the Glaucoma OPD of Aravind Eye Hospital, Madurai. It is management- and operations-oriented: it does not decide clinical stability or treatment. Eligibility for the proposed pathway rests on clinician-guided criteria and approved hospital protocols.
-2. Company Profile
-Aravind Eye Hospital, Madurai, was founded in 1976 by Dr. G. Venkataswamy with 11 beds. It was the first hospital of the Aravind Eye Care System, built to make quality eye care accessible and affordable. Its model combines high-volume care, efficient resource use, specialised services, outreach, training and research.
-The Glaucoma Department handles new patients and a large review population. A typical journey runs: Registration → Initial Assessment → Diagnostic Tests → Consultation → Investigation (if needed) → Counselling → Follow-up.
-Suspect/OHT patients are the group of interest: some may be stable and need routine monitoring rather than the specialist attention complex cases require. The volume found in the data is a planning pool, not a confirmed transfer number. Clinical eligibility is confirmed by the treating ophthalmologist.
-3. Review of Literature
-Fourteen studies were reviewed, mostly using Discrete-Event Simulation (DES), queueing theory and bottleneck analysis. The main lessons:
-DES helps find bottlenecks and test resource policies before implementation, including in a glaucoma clinic (Guo et al., 2019) and in emergency care (Hassanzadeh et al., 2026).
-Arrival and service rates explain waiting time (Cho et al., 2017); clinic layout shapes patient flow (Sailer et al., 2025).
-Evidence from banks, airports, retail and manufacturing shows staffing and counter allocation can be tested by simulation.
-Fixing one step may not improve the whole system (Rocha &amp;amp; Lopes, 2022), and no single intervention wins on every measure (Füllsack et al., 2024).
-Gap: little work integrates historical workload analysis, forecasting, patient-category identification, doctor workload and alternative-pathway evaluation in one glaucoma OPD setting. This project does.
-Research Methodology
-A descriptive and analytical design, supported by predictive and prescriptive analytics, on secondary data from the Glaucoma OPD records (visits, diagnosis, follow-up). A census approach was used: about 5 lakh records over five years, including 368,363 in the detailed 2025 dataset. Data was prepared in Excel and Power Query, analysed with SPSS/JMP and Power BI, using descriptive statistics, Chi-Square, ANOVA, correlation, regression, forecasting and scenario analysis.
-4. Data Analysis &amp;amp; Dashboards
-Overall workload
-Annual glaucoma OPD records
-2021
-82,668
-2022
-99,760 · +20.67%
-2023
-103,743 · +3.99%
-2024
-105,984 · +2.16%
-2025
-108,861 · +2.71%
-Workload rose every year, with the biggest jump from 2021 to 2022. Growth moderated afterwards but kept climbing, which supports long-term capacity planning rather than planning from one year's volume.
-New vs review patients
-Review share of total workload
-2021
-18,27264,396 · 77.9%
-2022
-25,21174,549 · 74.7%
-2023
-26,53377,210 · 74.4%
-2024
-25,58780,397 · 75.9%
-2025
-25,19083,671 · 76.9%
-NewReview
-Review patients consistently form about three-quarters of the workload, so recurring monitoring is the main source of pressure. This makes segmentation by clinical stability worth considering.
-Primary glaucoma
-Over 2021–2025 the primary glaucoma data holds 84,913 new and 283,449 review patients (368,362 records).
-Primary glaucoma: new vs review
-2021
-28,18334,774
-2022
-18,13859,146
-2023
-13,80966,221
-2024
-12,64362,914
-2025
-12,14060,394
-New primary visits fell from 28,183 to 12,140 while review visits rose from 34,774 to 60,394: the workload has shifted decisively towards continuing care.
-Patient classification for planning
-Category
-Treatment in study
-Suspect/OHT
-Identified separately as the potential stable fast-track planning group
-Other Primary Glaucoma
-Kept as a separate group for forecasting and workload comparison
-Secondary Glaucoma
-Excluded from the stable sub-clinic group (clinical complexity)
-An operational planning framework; it does not replace clinical judgement.
-2025 daily workload
-Average patients per day, 2025
-474
-Suspect/OHT: 183 (≈39%)
-Other glaucoma (primary + secondary): 291 (≈61%)
-Monthly 80th-percentile load ranged from 151 to 183 for Suspect/OHT, 80 to 92 for primary glaucoma and 173 to 199 for other glaucoma, with total daily load between 413 and 462. Planning should account for peak months, not only the annual average.
-Measure
-Value
-Average glaucoma workload
-474 patients/day
-OP doctors
-7/day
-Workload per OP doctor
-474 ÷ 7 ≈ 68/day
-Potential stable-clinic workload
-183/day
-Remaining regular OPD
-291/day
-68/day is a comparison ratio, not an ideal clinical capacity; real capacity depends on case complexity, consultation time, investigations and counselling.
-Predictive analysis
-Using 120 monthly observations (Jan 2021–Dec 2025), Linear Regression and Random Forest Regression were compared on MAE, RMSE, MAPE and R² for Other Primary Glaucoma and Suspect/OHT. Random Forest gave lower validation errors for both groups and was selected.
-Group
-Model
-MAE
-RMSE
-MAPE
-R²
-Other Primary
-Random Forest
-169.01
-225.95
-5.83%
-0.128
-Suspect/OHT
-Random Forest
-195.94
-235.85
-6.45%
--0.099
-Group
-2026
-2027
-Change
-Other Primary Glaucoma
-35,718
-35,520
--198 (-0.55%)
-Suspect/OHT
-35,988
-35,911
--77 (-0.21%)
-Demand is expected to stay steady, so the department should plan for continuing workload rather than a drop.
-Suspect/OHT monthly peak forecast, 2026 vs 2027
-190170150
-JanFebMarAprMayJunJulAugSepOctNovDec
-188
-20262027
-April peaks in both years (188 in 2026, 186 in 2027). Caveat: the series is labelled a monthly peak count but is used as patients/day in the staffing table, so the hospital-approved dataset should confirm the unit before staffing decisions.
-Scenario analysis: before and after
-If the 183/day pool is managed in a separate clinic
-Regular OPD today474patients/day · ~68 per doctor
-After the shift291patients/day · ~42 per doctor
-Total demand does not shrink; suitable workload is redistributed across 7 existing OP doctors. This could free specialist time for complex, unstable and investigation-intensive cases.
-Year
-Peak workload
-Proposed staff
-Patients/doctor
-2026
-188
-3 junior fellows
-~63
-2027
-186
-3 junior fellows
-~62
-A preliminary staffing scenario (about 61 per fellow at the 2025 level), to be validated in a pilot.
-5. Proposed Service Model
-Fast-track sub-clinic workflow
-Registration ~2 min→Triage ~5 min (verify stability)→Vision/RR test→IOP (I-care)→Dilatation ~5 min→Doctor consultation→OCT / HFA / Fundus if needed→Counselling ~10 min→Escalate complex or unstable cases to main OPD→Documentation &amp;amp; next review
-Pathway
-Indicative time
-Without dilatation (registration, triage, vision/RR, IOP, consultation)
-~15–20 min
-With dilatation alone
-~40–45 min
-With investigation (OCT ~15 min, HFA 20–30 min, fundus ~5 min)
-~60–90 min
-Indicative times, to be validated with patient-level timestamps during a pilot.
-Operational feasibility
-Dimension
-Finding
-Demand
-High and sustained: 82,668 to 108,861 records a year
-Eligible pool
-~183/day (≈39%); eligibility must be clinically confirmed
-Specialist workload
-Could fall from ~68 to ~42 per doctor/day
-Forecast
-Random Forest; MAPE 5.83% and 6.45%; demand stays substantial
-Staffing
-3 junior fellows (~61–63 patients each); needs a pilot
-Infrastructure
-Dedicated space, routine assessment and diagnostic access
-Clinical control
-Clinician-guided eligibility; escalation of complex or unstable cases
-Key findings
-501,016 records in 2021–2025; annual workload up from 82,668 to 108,861.
-Review patients form the majority; primary glaucoma is strongly review-driven (283,449 review records).
-2025 planning workload: 474/day, with 183 Suspect/OHT (~39%) and 291 other glaucoma.
-Random Forest selected for both forecast groups; demand stays substantial in 2026–2027.
-Separating the pool could reduce regular OPD load to ~291/day; triage and escalation are essential conditions.
-6. Conclusion, Suggestions &amp;amp; Limitations
-Conclusion
-Glaucoma OPD workload at Aravind Eye Hospital, Madurai, is high, rising and dominated by review visits. If about 183 clinically eligible Suspect/OHT patients a day were managed in a separately staffed pathway, the regular OPD could fall from about 474 to 291 patients a day, easing per-doctor load from ~68 to ~42 and giving specialists more time for complex cases.
-The study finds the fast-track sub-clinic operationally feasible for further evaluation. It does not claim immediate implementation or that all 183 patients can be shifted. It should be a complementary pathway with clinician-guided eligibility, separate staffing, clear escalation and a pilot first.
-Suggestions
-Run a pilot before full-scale adoption.
-Define clinician-approved eligibility criteria (stability, risk level, investigation needs).
-Keep a clear escalation route to the main glaucoma OPD.
-Staff the clinic separately so the workload reduction isn't offset by moving the same doctors; test the three-fellow model in the pilot.
-Track waiting time, consultation time, throughput, referral rate and patient satisfaction before and after.
-Monitor monthly workload for peaks; review forecasts against actual volumes and retrain when needed.
-Provide dedicated space, diagnostics, seating, documentation systems and signage; use a management dashboard.
-Limitations
-Relies on the completeness and classification of historical secondary data (2021–2025) from one department.
-The 183/day figure is a planning estimate, not a confirmed eligible population.
-The doctor-capacity calculation assumes equal workload across seven doctors.
-Forecasts may differ from actual demand; the monthly-vs-daily unit needs confirming.
-No pilot has been completed, so gains in waiting time, satisfaction or productivity are not yet shown; no cost-benefit analysis was done.
-The study does not determine clinical stability, treatment or eligibility.
-Future directions
-Pilot the clinic and compare pre- and post-implementation performance, using patient-level timestamps.
-Build a Discrete-Event Simulation to test staffing, layouts, routing rules and diagnostic resources.
-Develop a richer forecast with seasonality, and assess financial feasibility.
-Study patient and staff experience and the referral rate back to the main OPD.
-Explore similar pathways for other low-complexity groups, subject to clinical approval, and build an integrated monitoring dashboard.
-Project done by Praveen. P
-PGDM, Thiagarajar School of Business (TSM), Madurai
-Phone: 9384991464
-Email: praveennayagam18@gmail.com</pre>
-</section>
+<header class="hero">
+  <div class="container">
+    <div class="eyebrow">Healthcare Analytics · Project Case Study</div>
+    <h1>A Study on the Feasibility of a Fast-Track Sub-Clinic for Stable Glaucoma Patients</h1>
+    <p class="subhead">An operational analytics study of glaucoma outpatient workload, patient-flow patterns, demand forecasting and a proposed fast-track pathway at Aravind Eye Hospital, Madurai.</p>
+    <div class="meta">Aravind Eye Hospital, Madurai · May–June 2026 · Prepared by Praveen P</div>
+    <div class="hero-actions"><a href="/">← Back to Portfolio</a><a href="#dashboards">Explore Dashboards</a></div>
+  </div>
+</header>
+<div class="navbar"><nav class="container nav-inner" aria-label="Report sections">
+  <a href="#intro">Introduction</a><a href="#company">Company</a><a href="#literature">Literature</a><a href="#methodology">Methodology</a><a href="#dashboards">Dashboards</a><a href="#model">Proposed Model</a><a href="#conclusion">Conclusion</a>
+</nav></div>
+<main class="container">
+  <section class="stats" aria-label="Project summary indicators">
+    <div class="stat"><strong>501,016</strong><span>OPD records, 2021–2025</span></div>
+    <div class="stat"><strong>474</strong><span>Patients/day (2025)</span></div>
+    <div class="stat"><strong>183</strong><span>Suspect/OHT planning pool/day</span></div>
+    <div class="stat"><strong>68 → 42</strong><span>Patients per doctor/day (scenario)</span></div>
+  </section>
+
+  <section class="panel" id="intro">
+    <h2>1. Introduction</h2>
+    <p>High-volume outpatient departments struggle with variable arrivals, recurring follow-ups and limited specialist time. Glaucoma needs lifelong monitoring, so its OPD carries both new and review patients all year, creating continuous demand for consultations and resources.</p>
+    <p>This project analyses about five years of glaucoma outpatient data at Aravind Eye Hospital, Madurai, to understand demand, follow-up patterns, workload and specialist capacity. It then tests whether a <strong>fast-track sub-clinic for clinically suitable, stable Suspect/OHT patients</strong> is operationally feasible.</p>
+    <h3>Research gap</h3>
+    <p>Existing work covers patient flow, waiting time, queues, capacity and forecasting separately. Few studies combine them in one Business Analytics framework for a high-volume glaucoma OPD. This study joins descriptive, statistical, predictive and prescriptive analytics.</p>
+    <h3>Objectives</h3>
+    <ul><li>Analyse five years of data for volume, diagnosis and follow-up patterns.</li><li>Test relationships and differences in demand statistically.</li><li>Forecast demand and its capacity implications.</li><li>Evaluate specialist workload and resource use.</li><li>Estimate the pool of suitable stable Suspect/OHT patients with clinician-guided criteria.</li><li>Run a scenario analysis of a dedicated fast-track pathway.</li><li>Recommend improvements to patient flow and capacity planning.</li></ul>
+    <h3>Scope</h3>
+    <p>The study covers the Glaucoma OPD of Aravind Eye Hospital, Madurai. It is management- and operations-oriented: it does not decide clinical stability or treatment. Eligibility for the proposed pathway rests on clinician-guided criteria and approved hospital protocols.</p>
+  </section>
+
+  <section class="panel" id="company">
+    <h2>2. Company Profile</h2>
+    <p>Aravind Eye Hospital, Madurai, was founded in 1976 by Dr. G. Venkataswamy with 11 beds. It was the first hospital of the Aravind Eye Care System, built to make quality eye care accessible and affordable. Its model combines high-volume care, efficient resource use, specialised services, outreach, training and research.</p>
+    <p>The <strong>Glaucoma Department</strong> handles new patients and a large review population. A typical journey runs: Registration → Initial Assessment → Diagnostic Tests → Consultation → Investigation (if needed) → Counselling → Follow-up.</p>
+    <p>Suspect/OHT patients are the group of interest: some may be stable and need routine monitoring rather than the specialist attention complex cases require. The volume found in the data is a <em>planning pool</em>, not a confirmed transfer number. Clinical eligibility is confirmed by the treating ophthalmologist.</p>
+  </section>
+
+  <section class="panel" id="literature">
+    <h2>3. Review of Literature</h2>
+    <p>Fourteen studies were reviewed, mostly using Discrete-Event Simulation (DES), queueing theory and bottleneck analysis. The main lessons:</p>
+    <ul><li>DES helps find bottlenecks and test resource policies before implementation, including in a glaucoma clinic (Guo et al., 2019) and in emergency care (Hassanzadeh et al., 2026).</li><li>Arrival and service rates explain waiting time (Cho et al., 2017); clinic layout shapes patient flow (Sailer et al., 2025).</li><li>Evidence from banks, airports, retail and manufacturing shows staffing and counter allocation can be tested by simulation.</li><li>Fixing one step may not improve the whole system (Rocha &amp; Lopes, 2022), and no single intervention wins on every measure (Füllsack et al., 2024).</li></ul>
+    <p><strong>Research gap:</strong> little work integrates historical workload analysis, forecasting, patient-category identification, doctor workload and alternative-pathway evaluation in one glaucoma OPD setting. This project brings these elements together.</p>
+  </section>
+
+  <section class="panel" id="methodology">
+    <h2>Research Methodology</h2>
+    <p>A descriptive and analytical design, supported by predictive and prescriptive analytics, on secondary data from the Glaucoma OPD records (visits, diagnosis, follow-up). A census approach was used across about five lakh records over five years. The detailed primary-glaucoma analysis covers 368,362 records, comprising 84,913 new and 283,449 review records. Data was prepared in Excel and Power Query, analysed with SPSS/JMP and Power BI, using descriptive statistics, Chi-Square, ANOVA, correlation, regression, forecasting and scenario analysis.</p>
+  </section>
+
+  <section class="panel" id="dashboards">
+    <h2>4. Data Analysis &amp; Dashboards</h2>
+    <h3>Overall workload trend</h3>
+    <div class="chart-card">
+      <div class="chart-title">Annual glaucoma OPD records (2021–2025)</div>
+      <div class="bar-row"><span>2021</span><div class="bar-track"><div class="bar-fill" style="width:75.9%">82,668</div></div></div>
+      <div class="bar-row"><span>2022</span><div class="bar-track"><div class="bar-fill" style="width:91.6%">99,760 · +20.67%</div></div></div>
+      <div class="bar-row"><span>2023</span><div class="bar-track"><div class="bar-fill" style="width:95.3%">103,743 · +3.99%</div></div></div>
+      <div class="bar-row"><span>2024</span><div class="bar-track"><div class="bar-fill" style="width:97.4%">105,984 · +2.16%</div></div></div>
+      <div class="bar-row"><span>2025</span><div class="bar-track"><div class="bar-fill" style="width:100%">108,861 · +2.71%</div></div></div>
+      <p class="note">Workload rose every year, with the biggest jump from 2021 to 2022. Growth moderated afterwards but continued to climb, supporting long-term capacity planning.</p>
+    </div>
+
+    <h3>New versus review patients</h3>
+    <div class="chart-card">
+      <div class="chart-title">Annual visit mix (new and review)</div>
+      <div class="bar-row"><span>2021</span><div><div class="stacked"><div class="new" style="width:22.1%"></div><div class="review" style="width:77.9%"></div></div><small>18,272 new · 64,396 review · 77.9% review</small></div></div>
+      <div class="bar-row"><span>2022</span><div><div class="stacked"><div class="new" style="width:25.3%"></div><div class="review" style="width:74.7%"></div></div><small>25,211 new · 74,549 review · 74.7% review</small></div></div>
+      <div class="bar-row"><span>2023</span><div><div class="stacked"><div class="new" style="width:25.6%"></div><div class="review" style="width:74.4%"></div></div><small>26,533 new · 77,210 review · 74.4% review</small></div></div>
+      <div class="bar-row"><span>2024</span><div><div class="stacked"><div class="new" style="width:24.1%"></div><div class="review" style="width:75.9%"></div></div><small>25,587 new · 80,397 review · 75.9% review</small></div></div>
+      <div class="bar-row"><span>2025</span><div><div class="stacked"><div class="new" style="width:23.1%"></div><div class="review" style="width:76.9%"></div></div><small>25,190 new · 83,671 review · 76.9% review</small></div></div>
+      <div class="legend"><span class="legend-new">New</span><span class="legend-review">Review</span></div>
+      <p class="note">Review patients consistently form about three-quarters of the workload, so recurring monitoring is the main source of pressure. This makes segmentation by clinical stability worth considering.</p>
+    </div>
+
+    <h3>Primary glaucoma: new versus review</h3>
+    <div class="chart-card">
+      <div class="chart-title">Primary glaucoma visit mix</div>
+      <div class="bar-row"><span>2021</span><div><div class="stacked"><div class="new" style="width:44.8%"></div><div class="review" style="width:55.2%"></div></div><small>28,183 new · 34,774 review</small></div></div>
+      <div class="bar-row"><span>2022</span><div><div class="stacked"><div class="new" style="width:23.5%"></div><div class="review" style="width:76.5%"></div></div><small>18,138 new · 59,146 review</small></div></div>
+      <div class="bar-row"><span>2023</span><div><div class="stacked"><div class="new" style="width:17.3%"></div><div class="review" style="width:82.7%"></div></div><small>13,809 new · 66,221 review</small></div></div>
+      <div class="bar-row"><span>2024</span><div><div class="stacked"><div class="new" style="width:16.7%"></div><div class="review" style="width:83.3%"></div></div><small>12,643 new · 62,914 review</small></div></div>
+      <div class="bar-row"><span>2025</span><div><div class="stacked"><div class="new" style="width:16.7%"></div><div class="review" style="width:83.3%"></div></div><small>12,140 new · 60,394 review</small></div></div>
+      <div class="legend"><span class="legend-new">New</span><span class="legend-review">Review</span></div>
+      <p class="note">New primary visits fell from 28,183 to 12,140 while review visits rose from 34,774 to 60,394: the workload shifted decisively towards continuing care.</p>
+    </div>
+
+    <h3>Patient classification for planning</h3>
+    <div class="chart-card">
+      <div class="table-wrap"><table><thead><tr><th>Category</th><th>Treatment in study</th></tr></thead><tbody>
+        <tr><td>Suspect/OHT</td><td>Identified separately as the potential stable fast-track planning group.</td></tr>
+        <tr><td>Other Primary Glaucoma</td><td>Kept as a separate group for forecasting and workload comparison.</td></tr>
+        <tr><td>Secondary Glaucoma</td><td>Excluded from the stable sub-clinic group due to clinical complexity.</td></tr>
+      </tbody></table></div>
+      <p class="note">This is an operational planning framework; it does not replace clinical judgement.</p>
+    </div>
+
+    <h3>2025 daily workload and capacity</h3>
+    <div class="chart-card">
+      <div class="chart-title">2025 average glaucoma workload</div>
+      <div class="donut-wrap">
+        <div class="donut" role="img" aria-label="Suspect and OHT planning pool represents approximately 38.6 percent of daily workload"></div>
+        <div>
+          <p><strong>Suspect/OHT:</strong> 183 patients/day (≈39%)</p>
+          <p><strong>Other glaucoma:</strong> 291 patients/day (≈61%)</p>
+          <div class="legend"><span>Suspect/OHT planning pool</span><span class="legend-teal">Other glaucoma</span></div>
+        </div>
+      </div>
+      <p class="note">Monthly 80th-percentile load ranged from 151 to 183 for Suspect/OHT, 80 to 92 for primary glaucoma and 173 to 199 for other glaucoma, with total daily load between 413 and 462. Planning should account for peak months, not only the annual average.</p>
+      <div class="table-wrap"><table><thead><tr><th>Measure</th><th>Value</th></tr></thead><tbody>
+        <tr><td>Average glaucoma workload</td><td>474 patients/day</td></tr>
+        <tr><td>OP doctors</td><td>7/day</td></tr>
+        <tr><td>Workload per OP doctor</td><td>474 ÷ 7 ≈ 68/day</td></tr>
+        <tr><td>Potential stable-clinic workload</td><td>183/day</td></tr>
+        <tr><td>Remaining regular OPD</td><td>291/day</td></tr>
+      </tbody></table></div>
+      <p class="note">68/day is a comparison ratio, not an ideal clinical capacity; real capacity depends on case complexity, consultation time, investigations and counselling.</p>
+    </div>
+
+    <h3>Predictive analysis</h3>
+    <p>Using 120 monthly observations (Jan 2021–Dec 2025), Linear Regression and Random Forest Regression were compared on MAE, RMSE, MAPE and R² for Other Primary Glaucoma and Suspect/OHT. Random Forest gave lower validation errors for both groups and was selected.</p>
+    <div class="chart-card">
+      <div class="table-wrap"><table><thead><tr><th>Group</th><th>Model</th><th>MAE</th><th>RMSE</th><th>MAPE</th><th>R²</th></tr></thead><tbody>
+        <tr><td>Other Primary</td><td>Random Forest</td><td>169.01</td><td>225.95</td><td>5.83%</td><td>0.128</td></tr>
+        <tr><td>Suspect/OHT</td><td>Random Forest</td><td>195.94</td><td>235.85</td><td>6.45%</td><td>-0.099</td></tr>
+      </tbody></table></div>
+      <div class="table-wrap"><table><thead><tr><th>Group</th><th>2026</th><th>2027</th><th>Change</th></tr></thead><tbody>
+        <tr><td>Other Primary Glaucoma</td><td>35,718</td><td>35,520</td><td>-198 (-0.55%)</td></tr>
+        <tr><td>Suspect/OHT</td><td>35,988</td><td>35,911</td><td>-77 (-0.21%)</td></tr>
+      </tbody></table></div>
+      <p class="note">Demand is expected to stay steady, so the department should plan for continuing workload rather than a drop.</p>
+    </div>
+    <div class="chart-card">
+      <div class="chart-title">Suspect/OHT monthly peak forecast, 2026 versus 2027</div>
+      <svg viewBox="0 0 560 230" role="img" aria-label="Monthly forecast lines for 2026 and 2027, peaking in April and lowest in October">
+        <g stroke="#e4e7ec"><line x1="20" x2="550" y1="30" y2="30"/><line x1="20" x2="550" y1="110" y2="110"/><line x1="20" x2="550" y1="190" y2="190"/></g>
+        <g fill="#667085" font-size="11" font-family="system-ui"><text x="0" y="34">190</text><text x="0" y="114">170</text><text x="0" y="194">150</text>
+          <text x="22" y="215">Jan</text><text x="67" y="215">Feb</text><text x="112" y="215">Mar</text><text x="157" y="215">Apr</text><text x="202" y="215">May</text><text x="247" y="215">Jun</text><text x="292" y="215">Jul</text><text x="337" y="215">Aug</text><text x="382" y="215">Sep</text><text x="427" y="215">Oct</text><text x="472" y="215">Nov</text><text x="517" y="215">Dec</text>
+        </g>
+        <polyline fill="none" stroke="#175cd3" stroke-width="3" points="30,86 75,90 120,106 165,38 210,46 255,78 300,58 345,90 390,106 435,170 480,130 525,86"/>
+        <polyline fill="none" stroke="#079455" stroke-width="3" stroke-dasharray="6 4" points="30,102 75,74 120,90 165,46 210,66 255,62 300,58 345,90 390,118 435,162 480,118 525,98"/>
+        <text x="150" y="26" fill="#175cd3" font-size="12" font-family="system-ui">188</text>
+      </svg>
+      <div class="legend"><span>2026</span><span class="legend-teal">2027</span></div>
+      <p class="note">April peaks in both years (188 in 2026, 186 in 2027). Caveat: the series is labelled a monthly peak count but is used as patients/day in the staffing table, so the hospital-approved dataset should confirm the unit before staffing decisions.</p>
+    </div>
+
+    <h3>Scenario analysis: before and after</h3>
+    <div class="chart-card">
+      <div class="chart-title">If the 183/day planning pool is managed in a separate clinic</div>
+      <div class="scenario">
+        <div><span>Regular OPD today</span><b>474</b><span>patients/day · ~68 per doctor</span></div>
+        <div class="after"><span>After the shift</span><b>291</b><span>patients/day · ~42 per doctor</span></div>
+      </div>
+      <p class="note">Total demand does not shrink; suitable workload is redistributed across 7 existing OP doctors. This could free specialist time for complex, unstable and investigation-intensive cases.</p>
+    </div>
+    <div class="chart-card">
+      <div class="table-wrap"><table><thead><tr><th>Year</th><th>Peak workload</th><th>Proposed staff</th><th>Patients/doctor</th></tr></thead><tbody>
+        <tr><td>2026</td><td>188</td><td>3 junior fellows</td><td>~63</td></tr>
+        <tr><td>2027</td><td>186</td><td>3 junior fellows</td><td>~62</td></tr>
+      </tbody></table></div>
+      <p class="note">A preliminary staffing scenario (about 61 per fellow at the 2025 level), to be validated in a pilot.</p>
+    </div>
+  </section>
+
+  <section class="panel" id="model">
+    <h2>5. Proposed Service Model</h2>
+    <h3>Fast-track sub-clinic workflow</h3>
+    <div class="chart-card"><div class="flow">
+      <span>Registration ~2 min</span><i>→</i><span>Triage ~5 min (verify stability)</span><i>→</i><span>Vision/RR test</span><i>→</i><span>IOP (I-care)</span><i>→</i><span>Dilatation ~5 min</span><i>→</i><span>Doctor consultation</span><i>→</i><span>OCT / HFA / Fundus if needed</span><i>→</i><span>Counselling ~10 min</span><i>→</i><span>Escalate complex or unstable cases to main OPD</span><i>→</i><span>Documentation &amp; next review</span>
+    </div></div>
+    <div class="table-wrap"><table><thead><tr><th>Pathway</th><th>Indicative time</th></tr></thead><tbody>
+      <tr><td>Without dilatation (registration, triage, vision/RR, IOP, consultation)</td><td>~15–20 min</td></tr>
+      <tr><td>With dilatation alone</td><td>~40–45 min</td></tr>
+      <tr><td>With investigation (OCT ~15 min, HFA 20–30 min, fundus ~5 min)</td><td>~60–90 min</td></tr>
+    </tbody></table></div>
+    <p class="note">Indicative times, to be validated with patient-level timestamps during a pilot.</p>
+    <h3>Operational feasibility</h3>
+    <div class="table-wrap"><table><thead><tr><th>Dimension</th><th>Finding</th></tr></thead><tbody>
+      <tr><td>Demand</td><td>High and sustained: 82,668 to 108,861 records a year</td></tr>
+      <tr><td>Eligible pool</td><td>~183/day (≈39%); eligibility must be clinically confirmed</td></tr>
+      <tr><td>Specialist workload</td><td>Could fall from ~68 to ~42 per doctor/day</td></tr>
+      <tr><td>Forecast</td><td>Random Forest; MAPE 5.83% and 6.45%; demand stays substantial</td></tr>
+      <tr><td>Staffing</td><td>3 junior fellows (~61–63 patients each); needs a pilot</td></tr>
+      <tr><td>Infrastructure</td><td>Dedicated space, routine assessment and diagnostic access</td></tr>
+      <tr><td>Clinical control</td><td>Clinician-guided eligibility; escalation of complex or unstable cases</td></tr>
+    </tbody></table></div>
+    <h3>Key findings</h3>
+    <ul><li>501,016 records in 2021–2025; annual workload up from 82,668 to 108,861.</li><li>Review patients form the majority; primary glaucoma is strongly review-driven (283,449 review records).</li><li>2025 planning workload: 474/day, with 183 Suspect/OHT (~39%) and 291 other glaucoma.</li><li>Random Forest selected for both forecast groups; demand stays substantial in 2026–2027.</li><li>Separating the pool could reduce regular OPD load to ~291/day; triage and escalation are essential conditions.</li></ul>
+  </section>
+
+  <section class="panel" id="conclusion">
+    <h2>6. Conclusion, Suggestions &amp; Limitations</h2>
+    <h3>Conclusion</h3>
+    <p>Glaucoma OPD workload at Aravind Eye Hospital, Madurai, is high, rising and dominated by review visits. If about 183 clinically eligible Suspect/OHT patients a day were managed in a separately staffed pathway, the regular OPD could fall from about 474 to 291 patients a day, easing per-doctor load from ~68 to ~42 and giving specialists more time for complex cases.</p>
+    <p>The study finds the fast-track sub-clinic <strong>operationally feasible for further evaluation</strong>. It does not claim immediate implementation or that all 183 patients can be shifted. It should be a complementary pathway with clinician-guided eligibility, separate staffing, clear escalation and a pilot first.</p>
+    <h3>Suggestions</h3>
+    <ul><li>Run a pilot before full-scale adoption.</li><li>Define clinician-approved eligibility criteria (stability, risk level, investigation needs).</li><li>Keep a clear escalation route to the main glaucoma OPD.</li><li>Staff the clinic separately so the workload reduction isn't offset by moving the same doctors; test the three-fellow model in the pilot.</li><li>Track waiting time, consultation time, throughput, referral rate and patient satisfaction before and after.</li><li>Monitor monthly workload for peaks; review forecasts against actual volumes and retrain when needed.</li><li>Provide dedicated space, diagnostics, seating, documentation systems and signage; use a management dashboard.</li></ul>
+    <h3>Limitations</h3>
+    <ul><li>Relies on the completeness and classification of historical secondary data (2021–2025) from one department.</li><li>The 183/day figure is a planning estimate, not a confirmed eligible population.</li><li>The doctor-capacity calculation assumes equal workload across seven doctors.</li><li>Forecasts may differ from actual demand; the monthly-vs-daily unit needs confirming.</li><li>No pilot has been completed, so gains in waiting time, satisfaction or productivity are not yet shown; no cost-benefit analysis was done.</li><li>The study does not determine clinical stability, treatment or eligibility.</li></ul>
+    <h3>Future directions</h3>
+    <ul><li>Pilot the clinic and compare pre- and post-implementation performance, using patient-level timestamps.</li><li>Build a Discrete-Event Simulation to test staffing, layouts, routing rules and diagnostic resources.</li><li>Develop a richer forecast with seasonality, and assess financial feasibility.</li><li>Study patient and staff experience and the referral rate back to the main OPD.</li><li>Explore similar pathways for other low-complexity groups, subject to clinical approval, and build an integrated monitoring dashboard.</li></ul>
+  </section>
 </main>
-<footer>Prepared by Praveen P · Portfolio case study</footer>
-</body></html>
+<footer><div class="container">
+  <strong>Project prepared by Praveen P</strong><br>
+  PGDM, Thiagarajar School of Management (TSM), Madurai<br>
+  Phone: <a href="tel:+919384991464">9384991464</a><br>
+  Email: <a href="mailto:praveennayagam18@gmail.com">praveennayagam18@gmail.com</a>
+</div></footer>
+</body>
+</html>
