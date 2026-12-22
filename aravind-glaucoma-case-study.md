@@ -3,7 +3,7 @@
 **Fast-Track Sub-Clinic for Stable Glaucoma Patients**  
 Aravind Eye Hospital, Madurai · May–June 2026 · Praveen P
 
-[← Portfolio home](https://praveendigitalportfolio.netlify.app/) · [HTML case study page](./aravind-glaucoma-case-study.html)
+[← Portfolio home](https://praveendigitalportfolio.netlify.app/) · [Open the HTML dashboard report](./aravind-glaucoma-case-study.html)
 
 > **Interpretation note:** The 183 patients/day figure is a planning estimate, not a confirmed clinically eligible cohort. Eligibility must be validated by the treating ophthalmology team. The workload comparison is a scenario, not a measured improvement from a completed pilot. No pilot has been completed.
 

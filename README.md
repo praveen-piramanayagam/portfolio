@@ -37,3 +37,8 @@ HTML, CSS, JavaScript, React, Tailwind CSS, Node.js, Express, MongoDB, Excel, Po
 ## About
 
 This repository contains the source files for my personal portfolio. The HTML report is intended to be rendered by the deployed portfolio website; GitHub's code viewer displays HTML source rather than running it as a website.
+
+
+## Contact
+
+Email: praveennayagam18@gmail.com

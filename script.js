@@ -61,7 +61,7 @@ $(document).ready(function () {
     // Scroll up Button script end
   
     // animation Script for display
-    const animationScript = ["Front End Developer", "Full-Stack Developer"];
+    const animationScript = ["Software Engineer", "PGDM Student"];
   
     // Typing animation script start
     new Typed(".typing", {
