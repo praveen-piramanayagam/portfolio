@@ -114,3 +114,90 @@ $(document).ready(function () {
   const currentYear = new Date().getFullYear();
   // Set the current year in the span with id "year"
   document.getElementById('year').textContent = currentYear;
+
+
+/* Accessible dot navigation for each project carousel */
+(function initialiseProjectCarousels() {
+  function setupProjectCarousel(carousel) {
+    const track = carousel.querySelector("[data-project-track]");
+    const dotsContainer = carousel.querySelector("[data-carousel-dots]");
+    if (!track || !dotsContainer) return;
+
+    const cards = Array.from(track.children);
+    cards.forEach(card => card.classList.toggle("is-single", cards.length === 1));
+
+    let animationFrame = null;
+
+    function getPageCount() {
+      const viewportWidth = track.clientWidth || 1;
+      const maxScroll = Math.max(0, track.scrollWidth - viewportWidth);
+      return Math.max(1, Math.ceil(maxScroll / viewportWidth) + 1);
+    }
+
+    function renderDots() {
+      const pageCount = getPageCount();
+      dotsContainer.replaceChildren();
+
+      for (let i = 0; i < pageCount; i += 1) {
+        const dot = document.createElement("button");
+        dot.type = "button";
+        dot.className = "carousel-dot";
+        dot.setAttribute("aria-label", "Show page " + (i + 1) + " of " + pageCount);
+        dot.addEventListener("click", function () {
+          const maxScroll = Math.max(0, track.scrollWidth - track.clientWidth);
+          track.scrollTo({
+            left: Math.min(i * track.clientWidth, maxScroll),
+            behavior: "smooth"
+          });
+        });
+        dotsContainer.appendChild(dot);
+      }
+      updateActiveDot();
+    }
+
+    function updateActiveDot() {
+      const dots = Array.from(dotsContainer.children);
+      if (!dots.length) return;
+
+      const page = Math.round(track.scrollLeft / (track.clientWidth || 1));
+      const activeIndex = Math.max(0, Math.min(page, dots.length - 1));
+
+      dots.forEach((dot, index) => {
+        const active = index === activeIndex;
+        dot.classList.toggle("is-active", active);
+        if (active) {
+          dot.setAttribute("aria-current", "page");
+        } else {
+          dot.removeAttribute("aria-current");
+        }
+      });
+    }
+
+    track.addEventListener("scroll", function () {
+      if (animationFrame !== null) cancelAnimationFrame(animationFrame);
+      animationFrame = requestAnimationFrame(function () {
+        updateActiveDot();
+        animationFrame = null;
+      });
+    }, { passive: true });
+
+    renderDots();
+
+    if ("ResizeObserver" in window) {
+      const observer = new ResizeObserver(renderDots);
+      observer.observe(track);
+    } else {
+      window.addEventListener("resize", renderDots);
+    }
+  }
+
+  function initialise() {
+    document.querySelectorAll("[data-project-carousel]").forEach(setupProjectCarousel);
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", initialise);
+  } else {
+    initialise();
+  }
+})();
