@@ -29,6 +29,17 @@ The study examines historical outpatient data, patient categorisation, workload 
 - **Read the case study on the live portfolio:** https://praveendigitalportfolio.netlify.app/aravind-glaucoma-case-study.html
 - **View the HTML source in this repository:** [aravind-glaucoma-case-study.html](./aravind-glaucoma-case-study.html)
 - **Read the report directly on GitHub:** [aravind-glaucoma-case-study.md](./aravind-glaucoma-case-study.md)
+ 
+### 3. Customer Analytics — Customer Interaction Gap Detector
+
+An AI-assisted CRM data-quality prototype that compares external interaction exports with CRM activities to highlight possible missing records, identify customer commitments and flag follow-up gaps. Built with Python, Flask, pandas and Google Gemini AI.
+
+- **Live application:** https://customer-analytics-v1dd.onrender.com/
+- **GitHub source:** [customer_analytics](https://github.com/praveen-piramanayagam/customer_analytics)
+- **Case study on portfolio:** https://praveendigitalportfolio.netlify.app/customer-analytics-case-study.html
+
+> **Scope note:** This is a CSV-based prototype, not a live CRM integration. Uploaded files are processed in memory; relevant record text is sent to Gemini when AI analysis is available. Findings require human verification.
+
 
 ## Technology and tools
 

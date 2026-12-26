@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Customer Analytics case study: AI-assisted CRM interaction gap detector built with Python, Flask, pandas and Google Gemini.">
+<title>Customer Analytics | Customer Interaction Gap Detector — Praveen P</title>
+<style>
+:root{--bg:#f6f8fb;--white:#fff;--ink:#172b4d;--muted:#667085;--blue:#175cd3;--teal:#078b98;--line:#e4e7ec}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 Inter,system-ui,-apple-system,"Segoe UI",sans-serif}
+.container{width:min(1120px,calc(100% - 36px));margin:auto}
+.hero{background:linear-gradient(120deg,#102a43,#175cd3 66%,#078b98);color:#fff;padding:46px 0 40px}
+.hero-grid{display:grid;grid-template-columns:1.04fr .96fr;gap:28px;align-items:center}
+.eyebrow{text-transform:uppercase;letter-spacing:.13em;font-size:11px;font-weight:800;color:#b9ecf0}
+h1{font-size:clamp(30px,4vw,45px);line-height:1.13;margin:12px 0}
+.hero p{color:#e2edf8;max-width:660px}
+.hero img{width:100%;display:block;border-radius:18px;border:1px solid #ffffff55;box-shadow:0 16px 36px #071e3980}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.actions a{padding:9px 13px;color:#fff;text-decoration:none;border:1px solid #ffffff70;border-radius:8px;font-weight:700;font-size:13px}
+main{padding:28px 0 58px}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px}
+.stat,.panel{background:var(--white);border:1px solid var(--line);border-radius:15px;box-shadow:0 7px 22px rgba(16,42,67,.045)}
+.stat{padding:17px}.stat strong{display:block;color:var(--blue);font-size:clamp(21px,3vw,30px);line-height:1.2}.stat span{display:block;color:var(--muted);font-size:12px;margin-top:7px}
+.panel{padding:23px;margin-top:18px}h2{font-size:23px;margin:0 0 13px}h3{font-size:17px;margin:20px 0 8px}p{margin:8px 0}.muted{color:var(--muted);font-size:13px}
+.workflow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:15px}
+.step{border:1px solid var(--line);border-radius:13px;padding:15px;background:#fbfdff}.step b{display:grid;place-items:center;width:29px;height:29px;border-radius:9px;background:#e8f1ff;color:var(--blue);font-size:13px}.step h3{font-size:14px;margin:10px 0 5px}.step p{font-size:12px;color:var(--muted);margin:0}
+.capabilities{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.capability{border:1px solid var(--line);border-radius:12px;padding:15px;background:#fff}.capability b{display:block;margin-bottom:4px}.capability p{font-size:13px;color:var(--muted);margin:0}
+.stack{display:flex;flex-wrap:wrap;gap:8px}.stack span{background:#eef4ff;color:#234b83;border:1px solid #dbe7ff;border-radius:99px;padding:6px 10px;font-size:12px;font-weight:700}
+.table-wrap{overflow:auto;border:1px solid var(--line);border-radius:10px;margin-top:12px}table{border-collapse:collapse;width:100%;min-width:510px;font-size:13px}td,th{padding:10px 12px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}th{background:#f5f7fa;color:#475467;font-size:11px;text-transform:uppercase}
+.callout{margin-top:14px;padding:13px 15px;background:#eef6ff;border-left:4px solid var(--blue);border-radius:8px;color:#475467;font-size:13px}.warning{background:#fff7e8;border-left-color:#d99012}
+footer{padding:24px 0 36px;border-top:1px solid var(--line);color:var(--muted);font-size:13px}
+@media(max-width:850px){.hero-grid{grid-template-columns:1fr}.hero img{max-width:680px}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.workflow{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:540px){.container{width:calc(100% - 26px)}.hero{padding:34px 0 28px}.panel{padding:16px}.stats{gap:9px}.stat{padding:12px}.stat span{font-size:10px}.workflow{gap:9px}.step{padding:12px}.step h3{font-size:12px}.step p{font-size:11px}.capabilities{grid-template-columns:1fr}h2{font-size:20px}}
+</style>
+</head>
+<body>
+<header class="hero"><div class="container hero-grid">
+  <div><div class="eyebrow">Management &amp; Analytics · Customer Analytics Project</div>
+  <h1>Customer Interaction Gap Detector</h1>
+  <p>An AI-assisted CRM data-quality prototype that compares external interaction records with CRM activities to highlight possible missing entries, customer commitments and follow-up gaps.</p>
+  <p class="muted">Customer Analytics · Python, Flask, pandas and Gemini AI</p>
+  <div class="actions"><a href="https://customer-analytics-v1dd.onrender.com/" target="_blank" rel="noopener noreferrer">Open Live Application</a><a href="https://github.com/praveen-piramanayagam/customer_analytics" target="_blank" rel="noopener noreferrer">View GitHub Source</a><a href="/">← Back to Portfolio</a></div></div>
+  <img src="./images/customer-analytics-thumbnail.svg" alt="Customer Analytics project workflow and dashboard illustration">
+</div></header>
+<main class="container">
+<section class="stats">
+ <div class="stat"><strong>CSV</strong><span>External interactions and CRM activity inputs</span></div>
+ <div class="stat"><strong>±3 days</strong><span>Configurable date matching window</span></div>
+ <div class="stat"><strong>Gemini AI</strong><span>Meaning-based interaction review</span></div>
+ <div class="stat"><strong>4 statuses</strong><span>Matched, missing, follow-up gap, needs review</span></div>
+</section>
+<section class="panel"><h2>1. Business problem</h2>
+<p>Customer conversations can happen across calls, emails, WhatsApp messages and meetings, while CRM activity histories may be incomplete. When an interaction is not recorded, customer commitments and next steps can become difficult for sales and customer-support teams to track.</p>
+<p>This project demonstrates a practical way to review two authorized CSV exports side by side and surface records that may need attention.</p></section>
+<section class="panel"><h2>2. Solution workflow</h2>
+<div class="workflow">
+ <article class="step"><b>01</b><h3>Upload two CSVs</h3><p>External calls, emails, messages or meetings, plus CRM activity exports.</p></article>
+ <article class="step"><b>02</b><h3>Find candidate matches</h3><p>Python and pandas compare customer IDs and dates using the selected matching window.</p></article>
+ <article class="step"><b>03</b><h3>Review with Gemini AI</h3><p>Compare note meaning, identify possible commitments and check related follow-up tasks.</p></article>
+ <article class="step"><b>04</b><h3>Review suggested gaps</h3><p>View status, reason, recommended action and confidence for each external record.</p></article>
+</div></section>
+<section class="panel"><h2>3. Key capabilities</h2>
+<div class="capabilities">
+ <article class="capability"><b>Potential missing interactions</b><p>Highlights external records for which no plausible CRM activity was found within the selected customer/date window.</p></article>
+ <article class="capability"><b>Commitment identification</b><p>Uses AI interpretation to identify possible customer requests, promises and next steps in interaction notes.</p></article>
+ <article class="capability"><b>Follow-up gap review</b><p>Flags potential commitments where a related follow-up task may not be present in CRM candidate records.</p></article>
+ <article class="capability"><b>Recommended actions</b><p>Provides a reason, suggested review action and confidence indicator to help prioritise manual verification.</p></article>
+</div><div class="callout">The date matching window can be configured from the interface: same date or within ±1, ±2 or ±3 days. Common alternative CSV column names are accepted.</div></section>
+<section class="panel"><h2>4. Technology and architecture</h2>
+<div class="stack"><span>Python</span><span>Flask</span><span>pandas</span><span>HTML</span><span>CSS</span><span>Google Gemini API</span><span>CSV processing</span><span>Render</span></div>
+<div class="table-wrap"><table><thead><tr><th>Layer</th><th>Implementation</th></tr></thead><tbody>
+<tr><td>Frontend</td><td>HTML and CSS rendered through a Flask/Jinja template</td></tr>
+<tr><td>Backend</td><td>Python, Flask and pandas for upload handling and candidate matching</td></tr>
+<tr><td>AI analysis</td><td>Google Gemini API through the google-genai SDK</td></tr>
+<tr><td>Fallback</td><td>Local rule-based analysis when Gemini cannot complete a request</td></tr>
+<tr><td>Deployment</td><td>Render web service</td></tr>
+</tbody></table></div></section>
+<section class="panel"><h2>5. Scope, privacy and limitations</h2>
+<ul>
+<li>This is a CSV-based prototype; it is not connected to a live Zoho CRM instance and does not automatically read WhatsApp, email inboxes or phone calls.</li>
+<li>The current application limits each run to 60 external interactions and 180 CRM activity rows.</li>
+<li>Uploaded CSV files are processed in memory and are not saved to disk by the application. When Gemini is available, relevant record text is sent to the configured Gemini API.</li>
+<li>Use synthetic or anonymized identifiers and only upload data you are authorized to process.</li>
+<li>Findings are suggestions, not proof of a CRM error. A human reviewer must verify records before changing CRM data.</li>
+</ul>
+<div class="callout warning">Live CRM connectors, automated communication-channel ingestion, production-grade access controls and audit trails are future enhancements—not capabilities claimed by this prototype.</div>
+</section>
+</main>
+<footer><div class="container">Project developed by Praveen P · Customer Analytics · <a href="mailto:praveennayagam18@gmail.com">praveennayagam18@gmail.com</a></div></footer>
+</body></html>
